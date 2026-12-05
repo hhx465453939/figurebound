@@ -11,6 +11,7 @@
 [![python](https://img.shields.io/badge/python-3.9%2B-B23A2E?style=flat-square)](https://www.python.org/)
 [![platform](https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-8C8F8A?style=flat-square)](#-边界)
 [![license](https://img.shields.io/badge/license-MIT-14161A?style=flat-square)](LICENSE)
+[![selftest](https://github.com/hhx465453939/figurebound/actions/workflows/selftest.yml/badge.svg)](https://github.com/hhx465453939/figurebound/actions/workflows/selftest.yml)
 
 </div>
 
@@ -120,7 +121,7 @@ flowchart LR
 ```text
 figurebound/
 ├── SKILL.md                  # 工作流本体：阶段、闸门、标准 IO、退出码
-├── scripts/                  # 20 个 CLI，全部可单跑
+├── scripts/                  # 16 个 CLI + 1 个共用模块，全部可单跑
 │   ├── pdf_figures.py        #   S1.5 PDF 原生图文分离（不裁剪）
 │   ├── apply_figures.py      #   散图 → [[FIG:n]] 占位符
 │   ├── ingest.py figmap.py glossary.py run_state.py
@@ -197,6 +198,10 @@ Use figurebound to translate E:\books\some-book.pdf into Chinese and produce
 the DOCX deliverables. Figures must be extracted from the original PDF without
 cropping; captions translated.
 ```
+
+## CI
+
+Every push runs the self-test on Ubuntu and Windows (Python 3.11 / 3.13). A green badge means all 16 assertions still hold — including the ones that are *supposed* to fail.
 
 ## Pipeline
 
