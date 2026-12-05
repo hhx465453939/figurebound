@@ -34,16 +34,13 @@
 把下面这段**原样复制**给你的 agent（DSH / Claude Code / Codex 均可）：
 
 ```text
-请把这个仓库安装到你的全局 skill 目录，并完成自检：
+请把下面这个仓库部署到「你自己的全局 skill 目录」—— 你清楚自己该放哪，不用我指定：
 https://github.com/hhx465453939/figurebound
 
-安装位置：~/.claude/skills/figurebound（DSH 与 Claude Code 读这里）；
-若你用 Codex/Cursor，改装到 ~/.agents/skills/figurebound。
-
-装好后：
-1. 运行 python scripts/selftest.py，把 16 项自检结果发我
+部署后：
+1. 运行 python scripts/selftest.py，把 16 项自检结果发我（必须 16/16）
 2. 告诉我它支持哪些输入格式、翻译一本 PDF 书需要哪些前置条件
-3. 不要现在开始翻译，等我给书
+3. 现在不要开始翻译，等我给书
 ```
 
 装完它会回你自检结果（16/16 通过才算装对）。之后翻译只需再说一句：
@@ -54,14 +51,14 @@ https://github.com/hhx465453939/figurebound
 ```
 
 <details>
-<summary><b>不想让 agent 装？手动三步</b></summary>
+<summary><b>不想让 agent 装？手动三步（把路径换成你自己 agent 的 skill 根目录）</b></summary>
 
 ```bash
-# 1. 取
-git clone https://github.com/hhx465453939/figurebound ~/.claude/skills/figurebound
+# 1. 取（下面路径只是示例：DSH / Claude Code 常用 ~/.claude/skills，Codex / Cursor 常用 ~/.agents/skills）
+git clone https://github.com/hhx465453939/figurebound <你的 skill 根目录>/figurebound
 
 # 2. 验（必须 16/16）
-cd ~/.claude/skills/figurebound && python scripts/selftest.py
+cd <你的 skill 根目录>/figurebound && python scripts/selftest.py
 
 # 3. 用（一句话即可，脚本也可单独跑）
 python scripts/ingest.py --src book.pdf --root work/book
@@ -179,14 +176,11 @@ Figurebound is an agent skill for translating long documents and whole books int
 Copy this to your agent (DSH / Claude Code / Codex):
 
 ```text
-Install this repository as a global agent skill, then self-check it:
+Deploy this repository to *your own* global skill directory — you know where that is:
 https://github.com/hhx465453939/figurebound
 
-Skill root: ~/.claude/skills/figurebound  (DSH, Claude Code)
-Codex / Cursor: ~/.agents/skills/figurebound
-
-After installing:
-1. Run `python scripts/selftest.py` and report all 16 assertions
+After deploying:
+1. Run `python scripts/selftest.py` and report all 16 assertions (must be 16/16)
 2. Tell me which input formats it supports and what a PDF book requires
 3. Do not start translating yet — I'll hand you the book
 ```
