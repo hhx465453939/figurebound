@@ -1,0 +1,24 @@
+# 运行日志与缓存（每个脚本都会写 .log，不进仓库）
+*.log
+scripts/common.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 工作区（翻译产物、原书、临时中间件）
+book-work/
+work/
+*.docx
+*.xlsx
+*.pdf
+!assets/hero.svg
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

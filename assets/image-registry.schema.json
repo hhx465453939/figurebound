@@ -1,0 +1,200 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "image-registry.schema.json",
+  "title": "image registry",
+  "type": "object",
+  "required": [
+    "version",
+    "figures",
+    "manual_review"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "img_id",
+          "path",
+          "kind",
+          "decision"
+        ],
+        "properties": {
+          "img_id": {
+            "type": "string",
+            "pattern": "^(IMG|FRAG|GAP)-[0-9]{4}$"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "figure",
+              "fragment",
+              "table-image"
+            ]
+          },
+          "file_sha256": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pdf_page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "figure_no": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caption_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caption_zh": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "in_text_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "chunks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "in_figure_text": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "none",
+                  "detected",
+                  "needs_human",
+                  "unknown"
+                ]
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "mr_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(MR-[0-9]{4})?$"
+          },
+          "review_state": {
+            "enum": [
+              "none",
+              "open",
+              "resolved",
+              "waived"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "embed",
+              "placeholder",
+              "drop"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "manual_review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mr_id",
+          "img_id",
+          "question"
+        ],
+        "properties": {
+          "mr_id": {
+            "type": "string",
+            "pattern": "^MR-[0-9]{4}$"
+          },
+          "img_id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "resolved",
+              "waived"
+            ]
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object"
+    }
+  }
+}

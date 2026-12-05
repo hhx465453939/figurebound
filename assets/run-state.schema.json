@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "run-state.schema.json",
+  "title": "run state",
+  "type": "object",
+  "required": ["version", "glossary_version", "chunks"],
+  "properties": {
+    "version": {"const": 1},
+    "glossary_version": {"type": "integer", "minimum": 0},
+    "updated_at": {"type": "string"},
+    "chunks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "source_sha256": {"type": "string"},
+          "output_sha256": {"type": ["string", "null"]},
+          "glossary_version_used": {"type": ["integer", "null"]},
+          "entity_ids_used": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["todo", "done", "failed", "stale"]},
+          "at": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manifest.schema.json",
+  "title": "chunk manifest",
+  "type": "object",
+  "required": ["version", "source_sha256", "target_lang", "max_chars", "total_chars", "chunks"],
+  "properties": {
+    "version": {"const": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_lang": {"type": "string"},
+    "max_chars": {"type": "integer", "minimum": 500},
+    "total_chars": {"type": "integer", "minimum": 1},
+    "source_lines": {"type": "integer", "minimum": 1},
+    "chunks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "sha256", "chars", "line_start", "line_end", "heading_path"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^chunk[0-9]{4}$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "chars": {"type": "integer", "minimum": 1},
+          "line_start": {"type": "integer", "minimum": 1},
+          "line_end": {"type": "integer", "minimum": 1},
+          "heading_path": {"type": "array", "items": {"type": "string"}},
+          "figures": {"type": "array", "items": {"type": "string"}},
+          "tables": {"type": "integer", "minimum": 0},
+          "footnotes": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

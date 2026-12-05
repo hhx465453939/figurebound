@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "glossary.schema.json",
+  "title": "glossary v2 + index",
+  "type": "object",
+  "required": ["version", "terms", "high_frequency_top_n"],
+  "properties": {
+    "version": {"const": 2},
+    "high_frequency_top_n": {"type": "integer", "minimum": 1},
+    "applied_meta_hashes": {"type": "object"},
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^T[0-9]{4}$"},
+          "source": {"type": "string", "minLength": 1},
+          "target": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "category": {
+            "enum": ["anatomy", "pathology", "procedure", "equipment", "drug", "unit", "org", "other"]
+          },
+          "letter": {"type": "string", "maxLength": 2},
+          "pinyin": {"type": "string"},
+          "first_section": {"type": ["string", "null"]},
+          "frequency": {"type": "integer", "minimum": 0},
+          "confidence": {"enum": ["low", "medium", "high", "unknown"]},
+          "status": {"enum": ["draft", "approved", "locked"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "string"},
+          "used_in_chunks": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

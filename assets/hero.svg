@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Figurebound 图钉：翻译文字，钉住图版">
+  <!-- palette: ink #14161A · paper #F6F3EC · vermilion #B23A2E · stone #8C8F8A -->
+  <rect width="1000" height="460" fill="#F6F3EC"/>
+
+  <!-- Swiss grid: 只留结构线，不铺满 -->
+  <g stroke="#E4DED0" stroke-width="1">
+    <line x1="56" y1="404" x2="944" y2="404"/>
+    <line x1="56" y1="56" x2="56" y2="404"/>
+    <line x1="944" y1="56" x2="944" y2="404"/>
+  </g>
+
+  <!-- 左栏：标记 + 名称 + 主张 -->
+  <text x="56" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3.2" fill="#8C8F8A">AGENT SKILL · v1.0</text>
+
+  <text x="56" y="172" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.6" fill="#14161A">Figurebound</text>
+
+  <g>
+    <rect x="56" y="192" width="38" height="30" fill="#B23A2E"/>
+    <text x="75" y="213" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="15" fill="#F6F3EC">图</text>
+    <text x="106" y="213" font-family="'Noto Serif SC','Songti SC',serif" font-size="20" fill="#14161A">钉</text>
+    <text x="140" y="213" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.4" fill="#8C8F8A">the figure pin</text>
+  </g>
+
+  <text x="56" y="268" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#3A3F44">Translate the text.</text>
+  <text x="56" y="294" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#3A3F44">Keep every figure where it belongs.</text>
+
+  <text x="56" y="366" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="1.2" fill="#8C8F8A">PDF › FIGURE UNITS › [[FIG:n]] › DOCX</text>
+
+  <!-- 右栏：版面上的「图 + 题注」关系 -->
+  <g>
+    <!-- 图版 -->
+    <rect x="540" y="76" width="404" height="252" fill="#FFFFFF" stroke="#D9D3C4"/>
+    <line x1="742" y1="76" x2="742" y2="328" stroke="#E4DED0"/>
+
+    <!-- 面板 A -->
+    <text x="560" y="100" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="1.6" fill="#8C8F8A">A</text>
+    <g stroke="#14161A" fill="none" stroke-width="1.2" opacity="0.85">
+      <circle cx="640" cy="200" r="46"/>
+      <circle cx="640" cy="200" r="26"/>
+      <line x1="594" y1="200" x2="686" y2="200"/>
+      <line x1="640" y1="154" x2="640" y2="246"/>
+    </g>
+    <g stroke="#B23A2E" stroke-width="1">
+      <line x1="640" y1="200" x2="700" y2="150"/>
+    </g>
+    <circle cx="700" cy="150" r="2.5" fill="#B23A2E"/>
+
+    <!-- 面板 B -->
+    <text x="762" y="100" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="1.6" fill="#8C8F8A">B</text>
+    <g stroke="#14161A" fill="none" stroke-width="1.2" opacity="0.85">
+      <rect x="790" y="150" width="104" height="104"/>
+      <path d="M790 202 H894 M842 150 V254"/>
+      <circle cx="842" cy="202" r="16"/>
+    </g>
+
+    <!-- 图题（已译） -->
+    <rect x="540" y="352" width="404" height="34" fill="#14161A"/>
+    <text x="558" y="374" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1" fill="#F6F3EC">FIG. 01 · 图题已译，图版未动</text>
+
+    <!-- 锁定关系：一条朱线 + 菱形钉 -->
+    <line x1="742" y1="328" x2="742" y2="352" stroke="#B23A2E" stroke-width="1.4"/>
+    <g transform="translate(742 340) rotate(45)">
+      <rect x="-5" y="-5" width="10" height="10" fill="#B23A2E"/>
+    </g>
+
+    <!-- 竖排注记 -->
+    <text x="962" y="76" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2.6" fill="#8C8F8A" transform="rotate(90 962 76)">FIGURES LOCKED TO CAPTIONS</text>
+  </g>
+</svg>
